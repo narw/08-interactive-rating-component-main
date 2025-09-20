@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Interactive rating component</title>
+
+    <link rel="stylesheet" href="styles/reset.css" />
+    <link rel="stylesheet" href="styles/style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="card input">
+        <div class="circle">
+          <img src="images/icon-star.svg" alt="" class="star" />
+        </div>
+
+        <h1>How did we do?</h1>
+
+        <p class="intro">
+          Please let us know how we did with your support request. All feedback
+          is appreciated to help us improve our offering!
+        </p>
+
+        <div class="row">
+          <div class="circle"><p>1</p></div>
+          <div class="circle"><p>2</p></div>
+          <div class="circle"><p>3</p></div>
+          <div class="circle"><p>4</p></div>
+          <div class="circle"><p>5</p></div>
+        </div>
+
+        <button onclick="btn_click()">Submit</button>
+      </section>
+      <section class="card feedback hidden">
+        <img src="images/illustration-thank-you.svg" alt="" class="feedback__hero" />
+        <p class="feedback__summary">
+          You selected <span class="user_rating">x</span> out of 5
+        </p>
+        <h2 class="feedback__title">Thank you!</h2>
+        <p class="feedback__reaction">
+          We appreciate you taking the time to give a rating. If you ever need
+          more support, don't hesitate to get in touch!
+        </p>
+      </section>
+    </main>
+    <script>
+      const circles = document.querySelectorAll(".circle");
+
+      circles.forEach((circle) => {
+        circle.addEventListener("click", () => {
+          circles.forEach((item) => {
+            item.classList.remove("selected");
+          });
+          circle.classList.toggle("selected");
+        });
+      });
+
+      function btn_click() {
+        const selected = document.querySelector(".selected");
+        if (selected == null) {
+          alert("Please select a rating before submitting");
+        } else {          
+          document.querySelector(".input").classList.toggle("hidden");
+          document.querySelector(".feedback").classList.toggle("hidden");
+
+          document.querySelector(".user_rating").textContent = selected.querySelector("p").textContent
+        }
+      }
+    </script>
+  </body>
+</html>
